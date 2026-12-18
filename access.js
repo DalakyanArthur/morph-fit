@@ -20,6 +20,7 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(30000)
     })
     if (!response.ok) throw Error()
+    window.morphGoal?.('signup')
     form.reset()
     form.hidden = true
     feedback.textContent = 'Заявка отправлена. Когда откроем доступ, приглашение придёт на указанную почту.'
