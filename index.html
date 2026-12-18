@@ -1,302 +1,775 @@
 <!doctype html>
 <html lang="ru">
-<meta charset="utf-8">
-<script src="metrika.js" defer></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Morph Fit — голосовой дневник тренировок</title>
-<link rel="stylesheet" href="ui-kit.css">
-<style>
-*{box-sizing:border-box}
-:root{--gap:clamp(7px,1vw,20px);--pad:clamp(22px,4.2vw,90px);color-scheme:dark}
-body{background:var(--ink);color:var(--primary);margin:var(--gap);font:16px "Helvetica Neue",Arial,sans-serif}
-section{border-radius:clamp(23px,2.4vw,48px);overflow:hidden;position:relative;padding:var(--pad);margin-bottom:var(--gap)}
-.hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 2 * var(--gap));isolation:isolate;background:var(--navy);padding-top:150px}
-.hero:after,.photo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:68% 28%}
-.hero:after{content:"";background:linear-gradient(0deg,var(--scrim),transparent 65%),linear-gradient(90deg,#182f4240,transparent 75%)}
-.brand,.panel{background:#18181980;backdrop-filter:blur(20px);border:1px solid #ffffff24}
-.brand{position:fixed;z-index:10;pointer-events:none;top:calc(var(--gap) + 4.5svh);left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:14px}
-.brand.at-footer{opacity:0}
-.logo{display:block;width:clamp(130px,13vw,208px);height:auto}
-h1,h2,p{margin:0;font-weight:400}
-h1{font-size:clamp(55px,5.75vw,135px);line-height:.98;letter-spacing:-.045em;margin-bottom:clamp(24px,2.6vw,48px)}
-button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
-button{border:none;background:none;padding:0}
-.panel,.cta,.controls{display:flex;align-items:center}
-.panel{--panel-pad:clamp(12px,1.3vw,24px);width:fit-content;max-width:100%;gap:clamp(16px,2.2vw,40px);border-radius:24px;padding:var(--panel-pad)}
-.panel .cta{width:clamp(220px,21vw,360px);flex-shrink:0}
-.panel p{font-size:clamp(15px,1.2vw,24px);line-height:1.22;letter-spacing:-.025em}
-.demo{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:95svh;padding:6vw 10vw;gap:5vw}
-h2{font-size:clamp(42px,5vw,110px);letter-spacing:-.045em;line-height:1.02}
-.copy p{font-size:clamp(18px,1.6vw,32px);max-width:31ch;line-height:1.3;letter-spacing:-.03em;margin:24px 0;min-height:4em;color:var(--quiet)}
-.controls{gap:12px;margin-top:32px}
-.controls output{margin-right:20px;font:16px "Feature Mono",monospace}
+  <meta charset="utf-8" />
+  <script src="metrika.js" defer></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Morph Fit — голосовой дневник тренировок</title>
+  <link rel="stylesheet" href="ui-kit.css" />
+  <head>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+  </head>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --gap: clamp(7px, 1vw, 20px);
+      --pad: clamp(22px, 4.2vw, 90px);
+      color-scheme: dark;
+    }
+    body {
+      background: var(--ink);
+      color: var(--primary);
+      margin: var(--gap);
+      font:
+        16px 'Helvetica Neue',
+        Arial,
+        sans-serif;
+    }
+    section {
+      border-radius: clamp(23px, 2.4vw, 48px);
+      overflow: hidden;
+      position: relative;
+      padding: var(--pad);
+      margin-bottom: var(--gap);
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: calc(100svh - 2 * var(--gap));
+      isolation: isolate;
+      background: var(--navy);
+      padding-top: 150px;
+    }
+    .hero:after,
+    .photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      object-fit: cover;
+      object-position: 68% 28%;
+    }
+    .hero:after {
+      content: '';
+      background:
+        linear-gradient(0deg, var(--scrim), transparent 65%),
+        linear-gradient(90deg, #182f4240, transparent 75%);
+    }
+    .brand,
+    .panel {
+      background: #18181980;
+      backdrop-filter: blur(20px);
+      border: 1px solid #ffffff24;
+    }
+    .brand {
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+      top: calc(var(--gap) + 4.5svh);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 14px;
+      border-radius: 14px;
+    }
+    .brand.at-footer {
+      opacity: 0;
+    }
+    .logo {
+      display: block;
+      width: clamp(130px, 13vw, 208px);
+      height: auto;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+      font-weight: 400;
+    }
+    h1 {
+      font-size: clamp(55px, 5.75vw, 135px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      margin-bottom: clamp(24px, 2.6vw, 48px);
+    }
+    button,
+    a {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button {
+      border: none;
+      background: none;
+      padding: 0;
+    }
+    .panel,
+    .cta,
+    .controls {
+      display: flex;
+      align-items: center;
+    }
+    .panel {
+      --panel-pad: clamp(12px, 1.3vw, 24px);
+      width: fit-content;
+      max-width: 100%;
+      gap: clamp(16px, 2.2vw, 40px);
+      border-radius: 24px;
+      padding: var(--panel-pad);
+    }
+    .panel .cta {
+      width: clamp(220px, 21vw, 360px);
+      flex-shrink: 0;
+    }
+    .panel p {
+      font-size: clamp(15px, 1.2vw, 24px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+    .demo {
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-height: 95svh;
+      padding: 6vw 10vw;
+      gap: 5vw;
+    }
+    h2 {
+      font-size: clamp(42px, 5vw, 110px);
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+    }
+    .copy p {
+      font-size: clamp(18px, 1.6vw, 32px);
+      max-width: 31ch;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      margin: 24px 0;
+      min-height: 4em;
+      color: var(--quiet);
+    }
+    .controls {
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .controls output {
+      margin-right: 20px;
+      font:
+        16px 'Feature Mono',
+        monospace;
+    }
 
-.phone{width:min(34vw,36svh,440px);aspect-ratio:956/2007;justify-self:center;overflow:hidden;position:relative;border-radius:17% / 8.2%;box-shadow:0 32px 55px -22px #0e233665;background:var(--card)}
-.phone img{position:absolute;width:383.8%;left:-139.5%;top:-20.19%;height:auto}
-input{width:100%;border:1px solid #ffffff50;background:none;color:var(--primary);padding:16px;border-radius:16px;font:inherit;margin:22px 0 12px}
-@media(max-width:800px){
-.hero{padding-bottom:24px}
-.down{display:none}
-.panel .cta{width:100%;max-width:none;align-self:stretch}
-.photo{object-position:70% top;height:82%}
-.hero:after{background:linear-gradient(0deg,var(--navy) 18%,#182f4299 40%,transparent 67%)}
-.brand{left:calc(var(--gap) + 20px);top:calc(var(--gap) + 20px);transform:none;padding:7px 10px}
-h1{font-size:clamp(36px,10.6vw,72px);line-height:1.02}
-.panel{flex-direction:column;align-items:stretch;gap:16px;width:100%;max-width:440px;background:#18181999}
-.panel p{padding:0}
-.demo{grid-template-columns:1fr;padding:48px 6vw;gap:32px}
-.phone{width:min(62vw,310px)}
-.controls{margin-top:22px}
-.copy p{margin:15px 0;min-height:0}
-}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
-@font-face{font-family:"Helvetica Neue";src:url("fonts/HelveticaNeue-Roman.otf") format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"Helvetica Neue";src:url("fonts/HelveticaNeue-Medium.otf") format("opentype");font-weight:500;font-display:swap}
-@font-face{font-family:"Feature Mono";src:url("fonts/FeatureMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
-h1,h2{font-weight:500}
-.intro{display:none}
-@media (prefers-reduced-motion:no-preference){
-  .brand{transition:opacity .32s ease}
-  html.loading{overflow:hidden;scrollbar-gutter:stable}
-  .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#090909;transition:opacity .55s ease}
-  .intro svg{width:clamp(64px,7vw,110px);animation:pulse-mark 1.5s ease-in-out infinite}
-  @keyframes pulse-mark{50%{opacity:.62}}
-  .intro.done{opacity:0;pointer-events:none}
-  .intro.done svg{animation:none;transition:opacity .35s ease;opacity:0}
-  .reveal:not(:focus-within){animation:rise-in .8s cubic-bezier(.22,.7,.25,1) var(--delay,0ms) backwards}
-  @keyframes rise-in{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
-  .loading .hero .photo{transform:scale(1.045)}
-  .intro.done ~ main .hero .photo{transition:transform .95s cubic-bezier(.22,.7,.25,1)}
-}
-</style>
-<link rel="stylesheet" href="access.css">
-<link rel="stylesheet" href="features.css">
-<link rel="stylesheet" href="faq.css">
-<noscript><img src="https://mc.yandex.ru/watch/115196359" style="position:absolute;left:-9999px" alt=""></noscript>
-<div class="brand"><svg class="logo" role="img" aria-label="Morph Fit" width="269" height="51" viewBox="0 0 269 51" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M134.5 40V10.6052H143.452L145.924 28.526L148.379 10.6052H157.415V40H152.037V18.8224L148.663 40H143.385L139.811 18.8224V40H134.5ZM167.035 40.2672C164.685 40.2672 162.887 39.5602 161.64 38.1461C160.404 36.7209 159.786 34.6666 159.786 31.9832V18.0207C159.786 15.5043 160.399 13.5948 161.623 12.2921C162.859 10.9893 164.663 10.338 167.035 10.338C169.406 10.338 171.205 10.9893 172.429 12.2921C173.665 13.5948 174.283 15.5043 174.283 18.0207V31.9832C174.283 34.6666 173.66 36.7209 172.413 38.1461C171.177 39.5602 169.384 40.2672 167.035 40.2672ZM167.085 34.8559C167.976 34.8559 168.421 33.993 168.421 32.2672V17.9205C168.421 16.473 167.987 15.7493 167.118 15.7493C166.138 15.7493 165.648 16.4897 165.648 17.9706V32.3006C165.648 33.2136 165.76 33.8705 165.982 34.2714C166.205 34.6611 166.573 34.8559 167.085 34.8559ZM176.655 40V10.6052H185.674C187.177 10.6052 188.313 10.9504 189.081 11.6407C189.849 12.3199 190.361 13.2775 190.617 14.5134C190.885 15.7382 191.018 17.1801 191.018 18.8391C191.018 20.4424 190.812 21.7229 190.4 22.6805C189.999 23.638 189.237 24.3005 188.112 24.6679C189.036 24.8572 189.682 25.3193 190.049 26.0542C190.428 26.7779 190.617 27.7188 190.617 28.8767V40H184.822V28.4926C184.822 27.6353 184.644 27.1064 184.287 26.906C183.942 26.6944 183.38 26.5886 182.601 26.5886V40H176.655ZM182.634 21.4946H184.054C184.866 21.4946 185.273 20.6095 185.273 18.8391C185.273 17.6922 185.184 16.9407 185.006 16.5844C184.827 16.2281 184.493 16.0499 184.004 16.0499H182.634V21.4946ZM192.956 40V10.6052H200.722C202.347 10.6052 203.633 10.9671 204.58 11.6908C205.537 12.4145 206.222 13.4445 206.634 14.7806C207.046 16.1167 207.252 17.7089 207.252 19.5573C207.252 21.3388 207.08 22.892 206.734 24.217C206.389 25.5309 205.771 26.5497 204.88 27.2734C204.001 27.9971 202.748 28.359 201.123 28.359H198.734V40H192.956ZM198.734 23.0813H199.068C200.16 23.0813 200.828 22.7751 201.073 22.1627C201.317 21.5503 201.44 20.6484 201.44 19.457C201.44 18.3436 201.317 17.4863 201.073 16.885C200.839 16.2726 200.276 15.9664 199.386 15.9664H198.734V23.0813ZM209.123 40V10.6052H214.968V21.1105H217.741V10.6052H223.586V40H217.741V26.6721H214.968V40H209.123ZM234.208 40V10.6052H245.966V16.3338H240.121V21.0103H245.666V26.6721H240.121V40H234.208ZM247.603 40V10.6052H253.282V40H247.603ZM258.142 40V16.2503H254.651V10.6052H267.511V16.2503H264.021V40H258.142Z" fill="white"/>
-<path id="morph-mark" d="M67.1035 21.8594L76.251 10.6035H119.197V40.3291H90.4766V29.6318L81.3047 40.3291H38.3828V29.6318L29.2109 40.3291H0L24.1572 10.6035H67.1035V21.8594Z" fill="white"/>
-</svg>
-</div>
-<template id="intro-template">
-  <div class="intro" role="status" aria-label="Загрузка Morph Fit">
-    <svg viewBox="0 10.6 119.2 29.74" aria-hidden="true"><use href="#morph-mark"/></svg>
-  </div>
-</template>
-<script>
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const intro = document.querySelector('#intro-template').content.firstElementChild.cloneNode(true)
-  document.body.prepend(intro)
-  document.documentElement.classList.add('loading')
-  const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
-  const ready = new Promise(resolve => {
-    document.addEventListener('DOMContentLoaded', () => {
-      const photo = document.querySelector('.hero .photo')
-      Promise.allSettled([photo.decode(), document.fonts.ready]).then(resolve)
-    }, {once:true})
-  })
-  Promise.all([delay(1400), Promise.race([ready, delay(4000)])]).then(() => {
-    document.documentElement.classList.remove('loading')
-    intro.classList.add('done')
-    setTimeout(() => intro.remove(), 1000)
-  })
-}
-</script>
-<main id="top">
-<section class="hero">
-<img class="photo" src="assets/hero.png" alt="">
-<h1>Записывай<br>тренировки голосом</h1>
-<div class="panel"><p>Назови упражнение, вес и повторы.<br>Morph Fit разложит всё по подходам.</p><a class="cta" href="#access"><img src="assets/Primary.svg" width="1177" height="226" alt="Получить ранний доступ"></a></div>
-<a class="down" href="#demo" aria-label="Как это работает"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></a>
-</section>
-<section class="demo" id="demo">
-<div class="copy">
-<div aria-live="polite"><h2>Расскажи, как прошла тренировка</h2><p>«Подтягивания 8, 7 и 6 повторений, последний подход тяжело»</p></div>
-<button id="mode">Показать ввод текстом</button>
-<div class="controls"><output>01 / 04</output><button aria-label="Назад"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button aria-label="Дальше"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
-</div>
-<div class="phone"><img loading="lazy" src="assets/voice.png" alt="Голосовой ввод"></div>
-</section>
-<section id="features" aria-labelledby="features-title">
-  <h2 id="features-title">Берём на себя то,<br><span>что тебя тормозит</span></h2>
-  <div class="features-grid">
-    <article>
-      <div class="art wave" aria-hidden="true"></div>
-      <h3>Голосовая запись</h3>
-      <p>Диктуй сразу несколько подходов. Фраза «последний дался тяжело» сохранится в комментарии к упражнению.</p>
-    </article>
-    <article>
-      <div class="art history" aria-hidden="true"></div>
-      <h3>История тренировок</h3>
-      <p>Открой упражнение и сразу увидишь, с каким весом и на сколько повторений ты работал в прошлый раз.</p>
-    </article>
-    <article>
-      <div class="art progress" aria-hidden="true"></div>
-      <h3>Анализ прогресса</h3>
-      <p>В прошлый раз подтянулся 6 раз, сегодня уже 8. Morph Fit покажет личные рекорды и общий объём тренировки.</p>
-    </article>
-    <article>
-      <div class="art compass" aria-hidden="true"></div>
-      <h3>Персональные рекомендации</h3>
-      <p>Планируем добавить подсказки для следующей тренировки с учётом твоих результатов и самочувствия.</p>
-    </article>
-  </div>
-  <a class="cta" href="#access"><img src="assets/Primary.svg" width="1177" height="226" alt="Получить ранний доступ"></a>
-</section>
-<section id="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">Вопросы <span>и ответы</span></h2>
-  <div class="questions">
-    <details name="faq">
-      <summary>Как продиктовать тренировку?</summary>
-      <p>Нажми на микрофон и расскажи своими словами, что делал. Например, «Тяга горизонтального блока, 35 килограммов, три подхода по восемь». Morph Fit разложит запись по упражнениям и подходам.</p>
-    </details>
-    <details name="faq">
-      <summary>Нужно ли записывать каждый подход отдельно?</summary>
-      <p>Можно надиктовать сразу несколько подходов и даже упражнений. Скажи «Подтягивания, восемь, семь и шесть раз», и в дневнике появятся три подхода с разным числом повторений.</p>
-    </details>
-    <details name="faq">
-      <summary>Что делать, если в зале шумно?</summary>
-      <p>Выбери ввод текстом и напиши, например, «Жим 60 кг 3×8». Нажми «Структурировать запись», чтобы разнести вес и повторы по подходам.</p>
-    </details>
-    <details name="faq">
-      <summary>Можно ли исправить ошибку в записи?</summary>
-      <p>Да. Перед сохранением проверь расшифровку. Нажми на карандаш, чтобы поправить текст, или выбери «Записать заново».</p>
-    </details>
-    <details name="faq">
-      <summary>Как отметить, что подход дался тяжело?</summary>
-      <p>Скажи об этом сразу после числа повторений. Например, «В последнем подходе сделал шесть, ещё один остался в запасе». Заметка сохранится в комментарии к упражнению.</p>
-    </details>
-    <details name="faq">
-      <summary>Как получить ранний доступ?</summary>
-      <p>Нажми «Получить ранний доступ» и оставь электронную почту. На этот адрес придёт приглашение с инструкциями.</p>
-    </details>
-  </div>
-</section>
-<section id="access" aria-labelledby="access-title">
-  <div class="showcase">
-    <p>Твои тренировки.<br><span>В одном дневнике.</span></p>
-    <div class="phone"><img src="assets/home.png" loading="lazy" alt="Главный экран Morph Fit с итогами последней тренировки"></div>
-  </div>
-  <div class="signup">
-    <div class="signup-inner">
-      <h2 id="access-title">Попробуй Morph Fit<br>одним из первых</h2>
-      <p>Оставь почту. Когда откроем ранний доступ, пришлём приглашение и расскажем, как начать.</p>
-      <form id="waitlist" method="post" action="https://formspree.io/f/mpprjjyy">
-        <label for="email">Электронная почта</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required pattern=".+@.+[.].+" />
-        <button type="submit" class="cta send"><img src="assets/Primary.svg" width="1177" height="226" alt="Получить ранний доступ"></button>
-      </form>
-      <p id="feedback" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-</main>
-<footer>
-  <nav aria-label="Навигация в подвале">
-    <a href="#top"><img src="assets/morph-fit.svg" alt="Morph Fit"></a>
-    <a href="#demo">Как это работает</a><a href="#features">Возможности</a><a href="#faq">Вопросы и ответы</a>
-    <a href="privacy.html">Обработка данных</a>
-    <a href="#top" class="up">Наверх ↑</a>
-  </nav>
-  <div class="landscape">
-    <address class="contacts" aria-label="Контакты Morph Fit">
-      <a href="mailto:morph@info">morph@info</a>
-    </address>
-    <img loading="lazy" class="terrain" alt="" src="assets/wave.png">
-  </div>
-  <div class="credits"><span>© Morph Fit 2026</span><span>Feature Mono разработан Анастасией Врублевской в Школе дизайна НИУ ВШЭ</span></div>
-</footer>
-<script>
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  let scrollFrame = 0
-  const stopScroll = () => {
-    cancelAnimationFrame(scrollFrame)
-    scrollFrame = 0
-  }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]')
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    const target = document.getElementById(link.hash.slice(1))
-    if (!target) return
-    event.preventDefault()
-    stopScroll()
-    const start = scrollY
-    const end = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, target.getBoundingClientRect().top + start))
-    const duration = Math.min(1150, Math.max(450, Math.abs(end - start) * .38))
-    const time = performance.now()
-    const tick = now => {
-      const progress = Math.min(1, (now - time) / duration)
-      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2
-      window.scrollTo(0, start + (end - start) * eased)
-      if (progress < 1) scrollFrame = requestAnimationFrame(tick)
-      else {
-        scrollFrame = 0
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+    .phone {
+      width: min(34vw, 36svh, 440px);
+      aspect-ratio: 956/2007;
+      justify-self: center;
+      overflow: hidden;
+      position: relative;
+      border-radius: 17% / 8.2%;
+      box-shadow: 0 32px 55px -22px #0e233665;
+      background: var(--card);
+    }
+    .phone img {
+      position: absolute;
+      width: 383.8%;
+      left: -139.5%;
+      top: -20.19%;
+      height: auto;
+    }
+    input {
+      width: 100%;
+      border: 1px solid #ffffff50;
+      background: none;
+      color: var(--primary);
+      padding: 16px;
+      border-radius: 16px;
+      font: inherit;
+      margin: 22px 0 12px;
+    }
+    @media (max-width: 800px) {
+      .hero {
+        padding-bottom: 24px;
+      }
+      .down {
+        display: none;
+      }
+      .panel .cta {
+        width: 100%;
+        max-width: none;
+        align-self: stretch;
+      }
+      .photo {
+        object-position: 70% top;
+        height: 82%;
+      }
+      .hero:after {
+        background: linear-gradient(
+          0deg,
+          var(--navy) 18%,
+          #182f4299 40%,
+          transparent 67%
+        );
+      }
+      .brand {
+        left: calc(var(--gap) + 20px);
+        top: calc(var(--gap) + 20px);
+        transform: none;
+        padding: 7px 10px;
+      }
+      h1 {
+        font-size: clamp(36px, 10.6vw, 72px);
+        line-height: 1.02;
+      }
+      .panel {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        width: 100%;
+        max-width: 440px;
+        background: #18181999;
+      }
+      .panel p {
+        padding: 0;
+      }
+      .demo {
+        grid-template-columns: 1fr;
+        padding: 48px 6vw;
+        gap: 32px;
+      }
+      .phone {
+        width: min(62vw, 310px);
+      }
+      .controls {
+        margin-top: 22px;
+      }
+      .copy p {
+        margin: 15px 0;
+        min-height: 0;
       }
     }
-    scrollFrame = requestAnimationFrame(tick)
-  })
-  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) {
-    window.addEventListener(type, stopScroll, {passive:true})
-  }
-}
-if ('IntersectionObserver' in window) {
-  const brand = document.querySelector('.brand')
-  new IntersectionObserver(([footer]) => {
-    brand.classList.toggle('at-footer', footer.isIntersecting)
-  }).observe(document.querySelector('footer'))
-}
-if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const reveal = new IntersectionObserver(entries => {
-    let order = 0
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      const block = entry.target
-      reveal.unobserve(block)
-      block.style.setProperty('--delay', Math.min(order++, 3) * 70 + 'ms')
-      block.classList.add('reveal')
-      setTimeout(() => {
-        block.classList.remove('reveal')
-        block.style.removeProperty('--delay')
-      }, 1100)
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: auto;
+      }
     }
-  })
-  document.querySelectorAll('.demo > *, #features-title, .features-grid article, #features > .cta, #faq-title, .questions details, #access > *, footer nav, .contacts, .terrain, .credits')
-    .forEach(block => reveal.observe(block))
-}
-</script>
-<script src="operator.js" defer></script>
-<script src="access.js" defer></script>
-<script>
-const $=s=>document.querySelector(s)
-const steps=[
- ['voice',$('h2').textContent,$('.copy p').textContent,'Голосовой ввод'],
- ['check','Проверь запись','Если приложение расслышало что-то неверно, исправь текст или запиши заново.','Проверка расшифровки'],
- ['sets','Каждый подход на месте','8, 7 и 6 повторений попали в отдельные строки. «Последний подход тяжело» осталось в комментарии.','Подтягивания и комментарий в дневнике'],
- ['summary','Посмотри, что получилось','В конце тренировки ты увидишь общий объём, количество подходов и личные рекорды.','Итог тренировки на спину и бицепс']
-]
-let step=0,typing=false
-function render(){
- const [img,title,desc,alt]=typing?['typing','Неудобно говорить?','Напиши о тренировке своими словами. Morph Fit разберёт и текстовую запись.','Ввод текстом']:steps[step]
- $('h2').textContent=title
- $('.copy p').textContent=desc
- $('.demo .phone img').src='assets/'+img+'.png'
- $('.demo .phone img').alt=alt
- $('#mode').hidden=step!==0
- $('#mode').textContent=typing?'Вернуться к голосовой записи':'Показать ввод текстом'
- $('output').textContent='0'+(step+1)+' / 04'
-}
-$('#mode').onclick=()=>{typing=!typing;render()}
-document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{
- step=(step+(i?1:3))%4;typing=false;render()
-})
-</script>
+    @font-face {
+      font-family: 'Helvetica Neue';
+      src: url('fonts/HelveticaNeue-Roman.otf') format('opentype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Helvetica Neue';
+      src: url('fonts/HelveticaNeue-Medium.otf') format('opentype');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Feature Mono';
+      src: url('fonts/FeatureMono-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    h1,
+    h2 {
+      font-weight: 500;
+    }
+    .intro {
+      display: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand {
+        transition: opacity 0.32s ease;
+      }
+      html.loading {
+        overflow: hidden;
+        scrollbar-gutter: stable;
+      }
+      .intro {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #090909;
+        transition: opacity 0.55s ease;
+      }
+      .intro svg {
+        width: clamp(64px, 7vw, 110px);
+        animation: pulse-mark 1.5s ease-in-out infinite;
+      }
+      @keyframes pulse-mark {
+        50% {
+          opacity: 0.62;
+        }
+      }
+      .intro.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .intro.done svg {
+        animation: none;
+        transition: opacity 0.35s ease;
+        opacity: 0;
+      }
+      .reveal:not(:focus-within) {
+        animation: rise-in 0.8s cubic-bezier(0.22, 0.7, 0.25, 1)
+          var(--delay, 0ms) backwards;
+      }
+      @keyframes rise-in {
+        from {
+          opacity: 0;
+          translate: 0 24px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+      .loading .hero .photo {
+        transform: scale(1.045);
+      }
+      .intro.done ~ main .hero .photo {
+        transition: transform 0.95s cubic-bezier(0.22, 0.7, 0.25, 1);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="access.css" />
+  <link rel="stylesheet" href="features.css" />
+  <link rel="stylesheet" href="faq.css" />
+  <noscript
+    ><img
+      src="https://mc.yandex.ru/watch/115196359"
+      style="position: absolute; left: -9999px"
+      alt=""
+  /></noscript>
+  <div class="brand">
+    <svg
+      class="logo"
+      role="img"
+      aria-label="Morph Fit"
+      width="269"
+      height="51"
+      viewBox="0 0 269 51"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M134.5 40V10.6052H143.452L145.924 28.526L148.379 10.6052H157.415V40H152.037V18.8224L148.663 40H143.385L139.811 18.8224V40H134.5ZM167.035 40.2672C164.685 40.2672 162.887 39.5602 161.64 38.1461C160.404 36.7209 159.786 34.6666 159.786 31.9832V18.0207C159.786 15.5043 160.399 13.5948 161.623 12.2921C162.859 10.9893 164.663 10.338 167.035 10.338C169.406 10.338 171.205 10.9893 172.429 12.2921C173.665 13.5948 174.283 15.5043 174.283 18.0207V31.9832C174.283 34.6666 173.66 36.7209 172.413 38.1461C171.177 39.5602 169.384 40.2672 167.035 40.2672ZM167.085 34.8559C167.976 34.8559 168.421 33.993 168.421 32.2672V17.9205C168.421 16.473 167.987 15.7493 167.118 15.7493C166.138 15.7493 165.648 16.4897 165.648 17.9706V32.3006C165.648 33.2136 165.76 33.8705 165.982 34.2714C166.205 34.6611 166.573 34.8559 167.085 34.8559ZM176.655 40V10.6052H185.674C187.177 10.6052 188.313 10.9504 189.081 11.6407C189.849 12.3199 190.361 13.2775 190.617 14.5134C190.885 15.7382 191.018 17.1801 191.018 18.8391C191.018 20.4424 190.812 21.7229 190.4 22.6805C189.999 23.638 189.237 24.3005 188.112 24.6679C189.036 24.8572 189.682 25.3193 190.049 26.0542C190.428 26.7779 190.617 27.7188 190.617 28.8767V40H184.822V28.4926C184.822 27.6353 184.644 27.1064 184.287 26.906C183.942 26.6944 183.38 26.5886 182.601 26.5886V40H176.655ZM182.634 21.4946H184.054C184.866 21.4946 185.273 20.6095 185.273 18.8391C185.273 17.6922 185.184 16.9407 185.006 16.5844C184.827 16.2281 184.493 16.0499 184.004 16.0499H182.634V21.4946ZM192.956 40V10.6052H200.722C202.347 10.6052 203.633 10.9671 204.58 11.6908C205.537 12.4145 206.222 13.4445 206.634 14.7806C207.046 16.1167 207.252 17.7089 207.252 19.5573C207.252 21.3388 207.08 22.892 206.734 24.217C206.389 25.5309 205.771 26.5497 204.88 27.2734C204.001 27.9971 202.748 28.359 201.123 28.359H198.734V40H192.956ZM198.734 23.0813H199.068C200.16 23.0813 200.828 22.7751 201.073 22.1627C201.317 21.5503 201.44 20.6484 201.44 19.457C201.44 18.3436 201.317 17.4863 201.073 16.885C200.839 16.2726 200.276 15.9664 199.386 15.9664H198.734V23.0813ZM209.123 40V10.6052H214.968V21.1105H217.741V10.6052H223.586V40H217.741V26.6721H214.968V40H209.123ZM234.208 40V10.6052H245.966V16.3338H240.121V21.0103H245.666V26.6721H240.121V40H234.208ZM247.603 40V10.6052H253.282V40H247.603ZM258.142 40V16.2503H254.651V10.6052H267.511V16.2503H264.021V40H258.142Z"
+        fill="white"
+      />
+      <path
+        id="morph-mark"
+        d="M67.1035 21.8594L76.251 10.6035H119.197V40.3291H90.4766V29.6318L81.3047 40.3291H38.3828V29.6318L29.2109 40.3291H0L24.1572 10.6035H67.1035V21.8594Z"
+        fill="white"
+      />
+    </svg>
+  </div>
+  <template id="intro-template">
+    <div class="intro" role="status" aria-label="Загрузка Morph Fit">
+      <svg viewBox="0 10.6 119.2 29.74" aria-hidden="true">
+        <use href="#morph-mark" />
+      </svg>
+    </div>
+  </template>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const intro = document
+        .querySelector('#intro-template')
+        .content.firstElementChild.cloneNode(true)
+      document.body.prepend(intro)
+      document.documentElement.classList.add('loading')
+      const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+      const ready = new Promise((resolve) => {
+        document.addEventListener(
+          'DOMContentLoaded',
+          () => {
+            const photo = document.querySelector('.hero .photo')
+            Promise.allSettled([photo.decode(), document.fonts.ready]).then(
+              resolve
+            )
+          },
+          { once: true }
+        )
+      })
+      Promise.all([delay(1400), Promise.race([ready, delay(4000)])]).then(
+        () => {
+          document.documentElement.classList.remove('loading')
+          intro.classList.add('done')
+          setTimeout(() => intro.remove(), 1000)
+        }
+      )
+    }
+  </script>
+  <main id="top">
+    <section class="hero">
+      <img class="photo" src="assets/hero.png" alt="" />
+      <h1>Записывай<br />тренировки голосом</h1>
+      <div class="panel">
+        <p>
+          Назови упражнение, вес и повторы.<br />Morph Fit разложит всё по
+          подходам.
+        </p>
+        <a class="cta" href="#access"
+          ><img
+            src="assets/Primary.svg"
+            width="1177"
+            height="226"
+            alt="Получить ранний доступ"
+        /></a>
+      </div>
+      <a class="down" href="#demo" aria-label="Как это работает"
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 8l8 8 8-8" /></svg
+      ></a>
+    </section>
+    <section class="demo" id="demo">
+      <div class="copy">
+        <div aria-live="polite">
+          <h2>Расскажи, как прошла тренировка</h2>
+          <p>«Подтягивания 8, 7 и 6 повторений, последний подход тяжело»</p>
+        </div>
+        <button id="mode">Показать ввод текстом</button>
+        <div class="controls">
+          <output>01 / 04</output
+          ><button aria-label="Назад">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M15 4l-8 8 8 8" />
+            </svg></button
+          ><button aria-label="Дальше">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M9 4l8 8-8 8" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="phone">
+        <img loading="lazy" src="assets/voice.png" alt="Голосовой ввод" />
+      </div>
+    </section>
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">
+        Берём на себя то,<br /><span>что тебя тормозит</span>
+      </h2>
+      <div class="features-grid">
+        <article>
+          <div class="art wave" aria-hidden="true"></div>
+          <h3>Голосовая запись</h3>
+          <p>
+            Диктуй сразу несколько подходов. Фраза «последний дался тяжело»
+            сохранится в комментарии к упражнению.
+          </p>
+        </article>
+        <article>
+          <div class="art history" aria-hidden="true"></div>
+          <h3>История тренировок</h3>
+          <p>
+            Открой упражнение и сразу увидишь, с каким весом и на сколько
+            повторений ты работал в прошлый раз.
+          </p>
+        </article>
+        <article>
+          <div class="art progress" aria-hidden="true"></div>
+          <h3>Анализ прогресса</h3>
+          <p>
+            В прошлый раз подтянулся 6 раз, сегодня уже 8. Morph Fit покажет
+            личные рекорды и общий объём тренировки.
+          </p>
+        </article>
+        <article>
+          <div class="art compass" aria-hidden="true"></div>
+          <h3>Персональные рекомендации</h3>
+          <p>
+            Планируем добавить подсказки для следующей тренировки с учётом твоих
+            результатов и самочувствия.
+          </p>
+        </article>
+      </div>
+      <a class="cta" href="#access"
+        ><img
+          src="assets/Primary.svg"
+          width="1177"
+          height="226"
+          alt="Получить ранний доступ"
+      /></a>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Вопросы <span>и ответы</span></h2>
+      <div class="questions">
+        <details name="faq">
+          <summary>Как продиктовать тренировку?</summary>
+          <p>
+            Нажми на микрофон и расскажи своими словами, что делал. Например,
+            «Тяга горизонтального блока, 35 килограммов, три подхода по восемь».
+            Morph Fit разложит запись по упражнениям и подходам.
+          </p>
+        </details>
+        <details name="faq">
+          <summary>Нужно ли записывать каждый подход отдельно?</summary>
+          <p>
+            Можно надиктовать сразу несколько подходов и даже упражнений. Скажи
+            «Подтягивания, восемь, семь и шесть раз», и в дневнике появятся три
+            подхода с разным числом повторений.
+          </p>
+        </details>
+        <details name="faq">
+          <summary>Что делать, если в зале шумно?</summary>
+          <p>
+            Выбери ввод текстом и напиши, например, «Жим 60 кг 3×8». Нажми
+            «Структурировать запись», чтобы разнести вес и повторы по подходам.
+          </p>
+        </details>
+        <details name="faq">
+          <summary>Можно ли исправить ошибку в записи?</summary>
+          <p>
+            Да. Перед сохранением проверь расшифровку. Нажми на карандаш, чтобы
+            поправить текст, или выбери «Записать заново».
+          </p>
+        </details>
+        <details name="faq">
+          <summary>Как отметить, что подход дался тяжело?</summary>
+          <p>
+            Скажи об этом сразу после числа повторений. Например, «В последнем
+            подходе сделал шесть, ещё один остался в запасе». Заметка сохранится
+            в комментарии к упражнению.
+          </p>
+        </details>
+        <details name="faq">
+          <summary>Как получить ранний доступ?</summary>
+          <p>
+            Нажми «Получить ранний доступ» и оставь электронную почту. На этот
+            адрес придёт приглашение с инструкциями.
+          </p>
+        </details>
+      </div>
+    </section>
+    <section id="access" aria-labelledby="access-title">
+      <div class="showcase">
+        <p>Твои тренировки.<br /><span>В одном дневнике.</span></p>
+        <div class="phone">
+          <img
+            src="assets/home.png"
+            loading="lazy"
+            alt="Главный экран Morph Fit с итогами последней тренировки"
+          />
+        </div>
+      </div>
+      <div class="signup">
+        <div class="signup-inner">
+          <h2 id="access-title">Попробуй Morph Fit<br />одним из первых</h2>
+          <p>
+            Оставь почту. Когда откроем ранний доступ, пришлём приглашение и
+            расскажем, как начать.
+          </p>
+          <form
+            id="waitlist"
+            method="post"
+            action="https://formspree.io/f/mpprjjyy"
+          >
+            <label for="email">Электронная почта</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+              maxlength="254"
+              required
+              pattern=".+@.+[.].+"
+            />
+            <button type="submit" class="cta send">
+              <img
+                src="assets/Primary.svg"
+                width="1177"
+                height="226"
+                alt="Получить ранний доступ"
+              />
+            </button>
+          </form>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Навигация в подвале">
+      <a href="#top"><img src="assets/morph-fit.svg" alt="Morph Fit" /></a>
+      <a href="#demo">Как это работает</a><a href="#features">Возможности</a
+      ><a href="#faq">Вопросы и ответы</a>
+      <a href="privacy.html">Обработка данных</a>
+      <a href="#top" class="up">Наверх ↑</a>
+    </nav>
+    <div class="landscape">
+      <address class="contacts" aria-label="Контакты Morph Fit">
+        <a href="mailto:morph@info">morph@info</a>
+      </address>
+      <img loading="lazy" class="terrain" alt="" src="assets/wave.png" />
+    </div>
+    <div class="credits">
+      <span>© Morph Fit 2026</span
+      ><span
+        >Feature Mono разработан Анастасией Врублевской в Школе дизайна НИУ
+        ВШЭ</span
+      >
+    </div>
+  </footer>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      let scrollFrame = 0
+      const stopScroll = () => {
+        cancelAnimationFrame(scrollFrame)
+        scrollFrame = 0
+      }
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]')
+        if (
+          !link ||
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return
+        const target = document.getElementById(link.hash.slice(1))
+        if (!target) return
+        event.preventDefault()
+        stopScroll()
+        const start = scrollY
+        const end = Math.min(
+          document.documentElement.scrollHeight - innerHeight,
+          Math.max(0, target.getBoundingClientRect().top + start)
+        )
+        const duration = Math.min(
+          1150,
+          Math.max(450, Math.abs(end - start) * 0.38)
+        )
+        const time = performance.now()
+        const tick = (now) => {
+          const progress = Math.min(1, (now - time) / duration)
+          const eased =
+            progress < 0.5
+              ? 4 * progress ** 3
+              : 1 - (-2 * progress + 2) ** 3 / 2
+          window.scrollTo(0, start + (end - start) * eased)
+          if (progress < 1) scrollFrame = requestAnimationFrame(tick)
+          else {
+            scrollFrame = 0
+            if (location.hash !== link.hash)
+              history.pushState(null, '', link.hash)
+          }
+        }
+        scrollFrame = requestAnimationFrame(tick)
+      })
+      for (const type of [
+        'wheel',
+        'touchstart',
+        'pointerdown',
+        'keydown',
+        'popstate'
+      ]) {
+        window.addEventListener(type, stopScroll, { passive: true })
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      const brand = document.querySelector('.brand')
+      new IntersectionObserver(([footer]) => {
+        brand.classList.toggle('at-footer', footer.isIntersecting)
+      }).observe(document.querySelector('footer'))
+    }
+    if (
+      'IntersectionObserver' in window &&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      const reveal = new IntersectionObserver((entries) => {
+        let order = 0
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const block = entry.target
+          reveal.unobserve(block)
+          block.style.setProperty('--delay', Math.min(order++, 3) * 70 + 'ms')
+          block.classList.add('reveal')
+          setTimeout(() => {
+            block.classList.remove('reveal')
+            block.style.removeProperty('--delay')
+          }, 1100)
+        }
+      })
+      document
+        .querySelectorAll(
+          '.demo > *, #features-title, .features-grid article, #features > .cta, #faq-title, .questions details, #access > *, footer nav, .contacts, .terrain, .credits'
+        )
+        .forEach((block) => reveal.observe(block))
+    }
+  </script>
+  <script src="operator.js" defer></script>
+  <script src="access.js" defer></script>
+  <script>
+    const $ = (s) => document.querySelector(s)
+    const steps = [
+      [
+        'voice',
+        $('h2').textContent,
+        $('.copy p').textContent,
+        'Голосовой ввод'
+      ],
+      [
+        'check',
+        'Проверь запись',
+        'Если приложение расслышало что-то неверно, исправь текст или запиши заново.',
+        'Проверка расшифровки'
+      ],
+      [
+        'sets',
+        'Каждый подход на месте',
+        '8, 7 и 6 повторений попали в отдельные строки. «Последний подход тяжело» осталось в комментарии.',
+        'Подтягивания и комментарий в дневнике'
+      ],
+      [
+        'summary',
+        'Посмотри, что получилось',
+        'В конце тренировки ты увидишь общий объём, количество подходов и личные рекорды.',
+        'Итог тренировки на спину и бицепс'
+      ]
+    ]
+    let step = 0,
+      typing = false
+    function render() {
+      const [img, title, desc, alt] = typing
+        ? [
+            'typing',
+            'Неудобно говорить?',
+            'Напиши о тренировке своими словами. Morph Fit разберёт и текстовую запись.',
+            'Ввод текстом'
+          ]
+        : steps[step]
+      $('h2').textContent = title
+      $('.copy p').textContent = desc
+      $('.demo .phone img').src = 'assets/' + img + '.png'
+      $('.demo .phone img').alt = alt
+      $('#mode').hidden = step !== 0
+      $('#mode').textContent = typing
+        ? 'Вернуться к голосовой записи'
+        : 'Показать ввод текстом'
+      $('output').textContent = '0' + (step + 1) + ' / 04'
+    }
+    $('#mode').onclick = () => {
+      typing = !typing
+      render()
+    }
+    document.querySelectorAll('.controls button').forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          step = (step + (i ? 1 : 3)) % 4
+          typing = false
+          render()
+        })
+    )
+  </script>
 </html>
-
-
-
-
-
-
-
-
