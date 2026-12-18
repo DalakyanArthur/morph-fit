@@ -1,0 +1,45 @@
+#features{padding:clamp(64px,8vw,156px) var(--pad);text-align:center}
+#features-title span{color:#92aec4}
+.features-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  max-width:1760px;margin:clamp(40px,5vw,96px) auto clamp(32px,4vw,70px);
+  gap:clamp(12px,1.25vw,24px);text-align:left;
+}
+.features-grid article{
+  isolation:isolate;overflow:hidden;padding:0 clamp(20px,2vw,40px) clamp(28px,2.4vw,52px);
+  border-radius:clamp(24px,2vw,36px);
+  background:radial-gradient(ellipse at 50% 12%,#182f4280,transparent 58%),linear-gradient(160deg,#111316,var(--app));
+  box-shadow:inset 0 0 0 1px #ffffff12;
+}
+.art{
+  width:100%;max-width:300px;aspect-ratio:1;margin:8% auto;
+  background:url(assets/features.png) 0 0 / 200% 200% no-repeat;
+  mix-blend-mode:screen;filter:contrast(1.1) saturate(.72);
+  mask-image:radial-gradient(ellipse,#000 58%,transparent 71%);
+}
+.history{background-position:100% 0}
+.progress{background-position:0 100%}
+.compass{background-position:100% 100%}
+.features-grid h3{margin:0 0 16px;font-size:clamp(24px,2.05vw,38px);font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance;min-height:2.08em}
+.features-grid p{color:var(--secondary);font-size:clamp(16px,1.18vw,22px);line-height:1.36;letter-spacing:-.015em;text-wrap:pretty}
+#features .cta{display:block;margin:auto}
+@media(min-width:1101px){
+  .features-grid h3{max-width:10ch}
+}
+@media(max-width:1100px){
+  .features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art{width:70%;margin:4% auto}
+  .features-grid h3{font-size:clamp(26px,3.35vw,36px);max-width:11ch}
+}
+@media(max-width:620px){
+  #features{padding:56px 10px}
+  #features h2{font-size:clamp(28px,8.6vw,46px)}
+  .features-grid{grid-template-columns:1fr;gap:12px}
+  .features-grid article{padding:0 24px 32px}
+  .features-grid h3{min-height:0;max-width:none;margin-bottom:12px}
+  .art{width:min(70%,220px)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .art{transition:transform .45s ease}
+  article:hover .art{transform:translateY(-5px) scale(1.04)}
+}

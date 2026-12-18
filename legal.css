@@ -1,0 +1,11 @@
+@font-face{font-family:HelveticaNeue;src:url(fonts/HelveticaNeue-Roman.otf)}
+@font-face{font-family:HelveticaNeue;src:url(fonts/HelveticaNeue-Medium.otf);font-weight:500}
+@font-face{font-family:Feature;src:url(fonts/FeatureMono-Regular.ttf)}
+body{margin:0 auto;width:min(760px,88%);color:#182f42;font:18px/1.53 HelveticaNeue,Arial,sans-serif;overflow-wrap:anywhere;padding:40px 0 80px}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
+a{color:#295c7c;text-underline-offset:4px}
+h1,h2{font-weight:500;line-height:1.04;letter-spacing:-.04em}
+h1{font-size:clamp(34px,6vw,65px);margin:1em 0 .45em}
+h2{font-size:clamp(24px,4vw,32px);margin:1.4em 0 .4em}
+small{font:14px Feature,monospace;color:#43647c}
+aside{background:#eaf2f8;padding:16px 20px;border-radius:16px;margin:24px 0}
