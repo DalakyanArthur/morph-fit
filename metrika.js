@@ -15,6 +15,9 @@
     ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer',
     referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true
   })
+  setTimeout(() => {
+    if (typeof window.ym === 'function') window.ym(id, 'notBounce')
+  }, 5000)
   window.morphGoal = name => {
     if (typeof window.ym === 'function') window.ym(id, 'reachGoal', name)
   }
